@@ -60,3 +60,11 @@ footer{padding:30px 18px 40px;color:var(--muted)}footer a{color:var(--accent)}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:#1f2a52;color:#fff;padding:12px 22px;border-radius:12px;border:1px solid var(--accent);transition:transform .3s;z-index:9;max-width:92vw;text-align:center}
 #toast.show{transform:translateX(-50%)}
 @media(max-width:640px){.grid2{grid-template-columns:1fr}h1{font-size:24px}.panel{padding:14px}.scoreCard{justify-content:center;text-align:center}.scoreCard .row{justify-content:center}}
+header p.tagline{display:block;margin-top:14px;max-width:960px}
+.plainHero{margin-top:18px}
+.plainLine{font-size:clamp(27px,5.5vw,42px);font-weight:850;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px;max-width:820px}
+.plainExample{background:var(--card);border:1.5px dashed var(--border);border-radius:14px;padding:13px 16px;line-height:1.6;max-width:820px;margin:0 0 14px}
+.bigTry{min-height:54px;font-size:16.5px;padding:14px 22px;border-radius:13px}
+.meaning{background:#2ecc7118;border:1px solid #2ecc7155;border-radius:12px;padding:11px 14px;line-height:1.55;font-weight:600}
+.tab{min-height:46px}.chip{min-height:44px;padding:10px 16px}.primary,.ghost{min-height:46px}nav a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:640px){body{overflow-x:hidden}.bigTry{width:100%}textarea,input[type=text]{font-size:16px}.samples .chip{flex:1 1 46%}.row .primary,.row .ghost{flex:1 1 auto}nav a{margin-left:12px}}
