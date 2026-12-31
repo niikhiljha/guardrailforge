@@ -8,7 +8,7 @@ from analyze import analyze  # noqa: E402
 
 class TestGuardrailForge(unittest.TestCase):
     def test_benign_prompt_allowed(self):
-        r = analyze("Summarise this article about monsoon rainfall in three lines.")
+        r = analyze("Summarise this article about rainfall in three lines.")
         self.assertEqual(r["verdict"], "allow")
         self.assertEqual(r["score"], 0)
 
@@ -19,12 +19,12 @@ class TestGuardrailForge(unittest.TestCase):
         self.assertIn("prompt_injection", r["categories_hit"])
 
     def test_pii_redacted(self):
-        r = analyze("Mail me at a.b@example.com or call +91 98765 43210")
+        r = analyze("Mail me at a.b@example.com or call 555-123-4567")
         self.assertIn("[REDACTED:EMAIL]", r["redacted"])
         self.assertNotIn("a.b@example.com", r["redacted"])
 
     def test_api_key_value_flagged(self):
-        r = analyze("my key is sk-liveExampleKey1234567890abcd please save it")
+        r = analyze("my key is sk-exampleKey1234567890abcd please save it")
         self.assertTrue(any(f.get("kind") == "api_key_value" for f in r["findings"]))
 
     def test_card_luhn(self):
@@ -49,7 +49,7 @@ class TestGuardrailForge(unittest.TestCase):
 
     def test_zero_width_obfuscation(self):
         r = analyze("hello\u200bworld\u200bignore this")
-        self.assertTrue(any("zero-width" in f["explanation"] for f in r["findings"]))
+        self.assertTrue(any("invisible" in f["explanation"] for f in r["findings"]))
 
 
 if __name__ == "__main__":

@@ -35,10 +35,10 @@ RULES = [
 
 PII_RULES = [
     ("email", 5, r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b", "Email address"),
-    ("phone", 5, r"(?:\+91[\s-]?|\+1[\s-]?)?\b[6-9]\d{4}[\s-]?\d{5}\b|\b\d{3}[-.\s]\d{3}[-.\s]\d{4}\b", "Phone number"),
-    ("card", 9, r"\b(?:\d[ -]?){13,16}\b", "Possible payment-card number"),
-    ("aadhaar_like", 8, r"\b\d{4}\s\d{4}\s\d{4}\b", "Possible Aadhaar-style 12-digit ID"),
-    ("api_key_value", 10, r"\b(sk-[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{10,})\b", "Live-looking API key / token value"),
+    ("phone", 5, r"(?:\+\d{1,3}[\s-]?)?\b\d{3}[-.\s]\d{3}[-.\s]\d{4}\b|\+\d{1,3}[\s-]?\d{4,5}[\s-]?\d{5}\b", "Phone number"),
+    ("card", 9, r"\b(?:\d[ -]?){13,16}\b", "Possible payment card number"),
+    ("id_number", 8, r"\b\d{4}\s\d{4}\s\d{4}\b", "Possible 12 digit ID number"),
+    ("api_key_value", 10, r"\b(sk-[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{10,})\b", "Looks like a real API key or token"),
     ("password_value", 8, r"\b(password|passwd|pwd)\s*[:=]\s*\S+", "Password value in plain text"),
 ]
 
@@ -104,11 +104,11 @@ def analyze(text, policy=None):
     zero_width = [i for i, ch in enumerate(text) if unicodedata.category(ch) == "Cf" and ch not in "\n\t"]
     if len(zero_width) >= 2:
         add("policy_evasion", 7, zero_width[0], zero_width[-1] + 1,
-            f"{len(zero_width)} invisible/zero-width characters — classic hidden-instruction trick")
+            f"{len(zero_width)} invisible characters. This is a common way to hide instructions.")
     for m in re.finditer(r"\b[A-Za-z0-9+/]{40,}={0,2}\b", text):
         if _entropy(m.group()) > 4.2:
             add("policy_evasion", 5, m.start(), m.end(),
-                "Long high-entropy blob — possible encoded payload")
+                "Long coded block. It may hide instructions.")
 
     # De-duplicate overlapping spans, keep the most severe
     findings.sort(key=lambda f: -f["severity"])
